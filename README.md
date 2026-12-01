@@ -11,7 +11,7 @@ ghcr.io/crimsonvspurple/docker-adminer:latest
 | `6.3.1`, `6`, `latest`, `6.3.1-standalone`, `6-standalone`, `standalone` | Adminer 6, PHP built-in server, port 8080 |
 | `6.3.1-fastcgi`, `6-fastcgi`, `fastcgi` | Adminer 6, php-fpm |
 
-This image tracks Adminer 6 only (PHP 8.5). Permanent login, environment defaults, English, MongoDB, Redis, human-readable sizes, and the passkey plugin are all included. Older Adminer 5 tags that were published before remain on GHCR but are no longer built.
+This image tracks Adminer 6 only (PHP 8.6). Permanent login, environment defaults, English, MongoDB, Redis, human-readable sizes, and the passkey plugin are all included. Older Adminer 5 tags that were published before remain on GHCR but are no longer built.
 
 The fastcgi images set `pm.max_requests = 1`. MongoDB and Redis define the driver for the whole PHP process, and a reused php-fpm worker would keep serving later clicks as that driver.
 

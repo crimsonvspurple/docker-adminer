@@ -1,4 +1,4 @@
-FROM php:8.5-alpine
+FROM php:8.6-alpine
 
 RUN	echo "upload_max_filesize = 128M" >> /usr/local/etc/php/conf.d/0-upload_large_dumps.ini \
 &&	echo "post_max_size = 128M" >> /usr/local/etc/php/conf.d/0-upload_large_dumps.ini \
@@ -17,6 +17,11 @@ RUN	addgroup -S adminer \
 
 WORKDIR /var/www/html
 
+# PHP 8.6 images no longer ship PECL, so the MongoDB extension is built from
+# its pinned PECL release tarball instead of `pecl install`.
+ARG	MONGODB_EXT_VERSION=2.5.9
+ARG	MONGODB_EXT_SHA256=9ecf4f6005e1adbb0e5c59c55ff2e9c8347983060aac472043ee3b8570e816f3
+
 RUN	set -x \
 &&	apk add --no-cache --virtual .build-deps \
 	$PHPIZE_DEPS \
@@ -33,8 +38,12 @@ RUN	set -x \
 	pdo_sqlite \
 	pdo_odbc \
 	pdo_dblib \
-&&	pecl install mongodb \
-&&	docker-php-ext-enable mongodb \
+&&	curl -fsSL "https://pecl.php.net/get/mongodb-$MONGODB_EXT_VERSION.tgz" -o /tmp/mongodb.tgz \
+&&	echo "$MONGODB_EXT_SHA256  /tmp/mongodb.tgz" |sha256sum -c - \
+&&	mkdir /tmp/mongodb \
+&&	tar xzf /tmp/mongodb.tgz -C /tmp/mongodb --strip-components=1 \
+&&	docker-php-ext-install /tmp/mongodb \
+&&	rm -rf /tmp/mongodb /tmp/mongodb.tgz \
 &&	runDeps="$( \
 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local/lib/php/extensions \
 			| tr ',' '\n' \
