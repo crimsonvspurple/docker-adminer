@@ -15,8 +15,8 @@ RUN	addgroup -S adminer \
 
 # PHP 8.6 images no longer ship PECL, so the MongoDB extension is built from
 # its pinned PECL release tarball instead of `pecl install`.
-ARG	MONGODB_EXT_VERSION=2.5.9
-ARG	MONGODB_EXT_SHA256=9ecf4f6005e1adbb0e5c59c55ff2e9c8347983060aac472043ee3b8570e816f3
+ARG	MONGODB_EXT_VERSION=2.6.0
+ARG	MONGODB_EXT_SHA256=9b7bf8089d09014c4a4b25151424f7304a28e4f90975da54d8d1f63cd2653d29
 
 RUN	set -x \
 &&	apk add --no-cache --virtual .build-deps \
